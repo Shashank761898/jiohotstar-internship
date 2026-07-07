@@ -78,21 +78,12 @@ if(movies!=null){
 
 for(Movie m:movies){
 
-String image="AA.jpg";
 
-if(m.getTitle().equalsIgnoreCase("Avengers: Endgame"))
-image="aven.jpg";
-else if(m.getTitle().equalsIgnoreCase("Bahubali"))
-image="bahu.jpg";
-else if(m.getTitle().equalsIgnoreCase("RRR"))
-image="RRR_Poster.jpg";
-else if(m.getTitle().equalsIgnoreCase("Pushpa"))
-image="AA.jpg";
 %>
 
 <div class="card">
 
-<img src="assets/img/<%=image%>" class="card-img">
+<img src="<%=m.getPosterPath()%>" class="card-img">
 
 <div class="card-body">
 

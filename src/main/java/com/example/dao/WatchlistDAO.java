@@ -27,21 +27,33 @@ public class WatchlistDAO {
     }
 
     public void remove(Long userId, Long movieId) {
+
         EntityManager em = EMFUtil.getEntityManagerFactory().createEntityManager();
         EntityTransaction tx = em.getTransaction();
+
         try {
             tx.begin();
-            WatchlistItem item = em.find(
-                WatchlistItem.class,
-                new com.example.model.WatchlistItemId(userId, movieId)
-            );
-            if (item != null) {
-                em.remove(item);
-            }
+
+            em.createQuery(
+                    "DELETE FROM WatchlistItem w WHERE w.userId = :uid AND w.movieId = :mid")
+              .setParameter("uid", userId)
+              .setParameter("mid", movieId)
+              .executeUpdate();
+
             tx.commit();
+
+        } catch (Exception e) {
+
+            if (tx.isActive()) {
+                tx.rollback();
+            }
+
+            e.printStackTrace();
+
         } finally {
-            if (tx.isActive()) tx.rollback();
+
             em.close();
+
         }
     }
 

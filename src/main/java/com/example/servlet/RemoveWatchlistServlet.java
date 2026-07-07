@@ -28,6 +28,8 @@ public class RemoveWatchlistServlet extends HttpServlet {
         User user = (User) session.getAttribute("user");
 
         Long movieId = Long.parseLong(request.getParameter("id"));
+        System.out.println("Remove clicked!");
+        System.out.println("User ID = " + user.getId() + ", Movie ID = " + movieId);
 
         watchlistDAO.remove(user.getId(), movieId);
 
